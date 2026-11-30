@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "defaultTarget": "all",
+  "githubAccount": "jhmonroe",
+  "hosting": {
+    "provider": "none"
+  },
+  "customHosting": {
+    "deploy": "github"
+  },
+  "buildScript": "build",
+  "beforePublish": [],
+  "afterPublish": []
+}

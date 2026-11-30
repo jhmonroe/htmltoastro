@@ -1,16 +1,639 @@
 ---
+import "@fontsource/inter/400.css";
+import "@fontsource/inter/500.css";
+import "@fontsource/inter/700.css";
 ---
-
+<!doctype html>
 <html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <script is:inline>document.documentElement.classList.add("js");</script>
+  <title>Selected work — Recent projects</title>
+<style>
+  body {font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;}
+.nav { align-self: stretch; display: flex; justify-content: space-between; align-items: center; padding-block: 28px; padding-inline: 56px; }
+.nav .nav__logo { display: flex; align-items: center; gap: 10px; }
+.nav .nav__logo-mark { width: 28px; height: 28px; background-color: rgb(255, 75, 31); border-radius: 50%; }
+.nav .nav__logo-text { color: rgb(17, 17, 17); font-family: Inter; font-size: 22px; font-weight: 700; letter-spacing: -0.03em; margin-right: 0.03em; white-space: pre-wrap; }
+.nav .nav__nav-links { display: flex; align-items: center; gap: 40px; }
+.nav .nav__text { color: rgb(17, 17, 17); font-family: Inter; font-size: 15px; font-weight: 500; white-space: pre-wrap; }
+.nav .nav__text-2 { color: rgb(17, 17, 17); font-family: Inter; font-size: 15px; font-weight: 500; white-space: pre-wrap; }
+.nav .nav__text-3 { color: rgb(17, 17, 17); font-family: Inter; font-size: 15px; font-weight: 500; white-space: pre-wrap; }
+.nav .nav__text-4 { color: rgb(17, 17, 17); font-family: Inter; font-size: 15px; font-weight: 500; white-space: pre-wrap; }
+.nav .nav__nav-cta { background-color: rgb(17, 17, 17); border-radius: 100px; display: flex; align-items: center; padding-block: 12px; padding-inline: 22px; }
+.nav .nav__text-5 { color: rgb(244, 241, 234); font-family: Inter; font-size: 15px; font-weight: 500; white-space: pre-wrap; }
+.hero { align-self: stretch; display: flex; flex-direction: column; align-items: flex-start; gap: 56px; padding: 72px 56px 96px; }
+.hero .hero__hero-top { align-self: stretch; display: flex; flex-direction: column; align-items: flex-start; gap: 32px; }
+.hero .hero__eyebrow { color: rgb(255, 75, 31); font-family: Inter; font-size: 14px; font-weight: 400; letter-spacing: 0.08em; margin-right: -0.08em; text-transform: uppercase; white-space: pre-wrap; }
+.hero .hero__headline { color: rgb(17, 17, 17); font-family: Inter; font-size: 148px; font-weight: 700; line-height: 0.92; letter-spacing: -0.05em; margin-right: 0.05em; white-space: pre-wrap; }
+.hero .hero__hero-bottom { align-self: stretch; display: flex; justify-content: space-between; align-items: flex-end; }
+.hero .hero__intro { width: 520px; color: rgb(74, 70, 62); font-family: Inter; font-size: 20px; font-weight: 400; line-height: 1.5; white-space: pre-wrap; }
+.hero .hero__hero-actions { display: flex; align-items: center; gap: 16px; }
+.hero .hero__primary-cta { background-color: rgb(255, 75, 31); border-radius: 100px; display: flex; align-items: center; gap: 10px; padding-block: 18px; padding-inline: 28px; }
+.hero .hero__text { color: rgb(17, 17, 17); font-family: Inter; font-size: 16px; font-weight: 400; white-space: pre-wrap; }
+.hero .hero__arrow-down-right { overflow: visible; color: rgb(17, 17, 17); width: 20px; height: 20px; position: relative; }
+.hero .hero__secondary-cta { border: 1.5px solid rgb(17, 17, 17); border-radius: 100px; display: flex; align-items: center; padding-block: 18px; padding-inline: 28px; }
+.hero .hero__text-2 { color: rgb(17, 17, 17); font-family: Inter; font-size: 16px; font-weight: 400; white-space: pre-wrap; }
+.hero .hero__hero-art { height: 440px; align-self: stretch; display: flex; align-items: flex-start; gap: 16px; }
+.hero .hero__tile-ink { width: 420px; position: relative; background-color: rgb(17, 17, 17); border-radius: 24px; overflow: hidden; align-self: stretch; }
+.hero .hero__ellipse { width: 240px; height: 240px; position: absolute; left: 90px; top: 70px; background-color: rgb(244, 241, 234); border-radius: 50%; }
+.hero .hero__ellipse-2 { width: 120px; height: 120px; position: absolute; left: 150px; top: 130px; background-color: rgb(17, 17, 17); border-radius: 50%; }
+.hero .hero__rectangle { width: 420px; height: 100px; position: absolute; left: 0px; top: 340px; background-color: rgb(255, 75, 31); }
+.hero .hero__tile-orange { width: 420px; position: relative; background-color: rgb(255, 75, 31); border-radius: 24px; overflow: hidden; align-self: stretch; }
+.hero .hero__ellipse-3 { width: 340px; height: 340px; position: absolute; left: -60px; top: 160px; background-color: rgb(17, 17, 17); border-radius: 50%; }
+.hero .hero__ellipse-4 { width: 220px; height: 220px; position: absolute; left: 220px; top: 60px; background-color: rgb(244, 241, 234); border-radius: 50%; }
+.hero .hero__star { overflow: visible; width: 120px; height: 120px; position: absolute; left: 240px; top: 300px; }
+.hero .hero__tile-sand { width: 456px; position: relative; background-color: rgb(228, 220, 200); border-radius: 24px; overflow: hidden; align-self: stretch; flex-grow: 1; }
+.hero .hero__polygon-2 { overflow: visible; width: 200px; height: 200px; position: absolute; left: 50px; top: 100px; }
+.hero .hero__rectangle-2 { width: 170px; height: 170px; position: absolute; left: 210px; top: 150px; background-color: rgb(255, 75, 31); border-radius: 90px; }
+.hero .hero__ellipse-5 { width: 110px; height: 110px; position: absolute; left: 300px; top: 40px; background-color: rgb(244, 241, 234); border-radius: 50%; }
+.hero .hero__rectangle-3 { width: 200px; height: 14px; position: absolute; left: 50px; top: 360px; background-color: rgb(17, 17, 17); }
+.hero .hero__rectangle-4 { width: 120px; height: 14px; position: absolute; left: 50px; top: 386px; background-color: rgb(17, 17, 17); }
+  .content { align-self: stretch; display: flex; flex-direction: column; align-items: flex-start; }
+.content .content__clients-strip { background-color: rgb(17, 17, 17); align-self: stretch; display: flex; justify-content: space-between; align-items: center; padding-block: 36px; padding-inline: 56px; }
+.content .content__text { color: rgb(142, 138, 128); font-family: "Inter"; font-size: 13px; font-weight: 500; letter-spacing: 0.08em; margin-right: -0.08em; text-transform: uppercase; white-space: pre-wrap; }
+.content .content__text-2 { color: rgb(244, 241, 234); font-family: "Inter"; font-size: 28px; font-weight: 700; letter-spacing: -0.02em; margin-right: 0.02em; white-space: pre-wrap; }
+.content .content__text-3 { color: rgb(244, 241, 234); font-family: "Inter"; font-size: 28px; font-weight: 700; letter-spacing: -0.02em; margin-right: 0.02em; white-space: pre-wrap; }
+.content .content__text-4 { color: rgb(244, 241, 234); font-family: "Inter"; font-size: 28px; font-weight: 700; letter-spacing: -0.02em; margin-right: 0.02em; white-space: pre-wrap; }
+.content .content__text-5 { color: rgb(244, 241, 234); font-family: "Inter"; font-size: 28px; font-weight: 700; letter-spacing: -0.02em; margin-right: 0.02em; white-space: pre-wrap; }
+.content .content__text-6 { color: rgb(244, 241, 234); font-family: "Inter"; font-size: 28px; font-weight: 700; letter-spacing: -0.02em; margin-right: 0.02em; white-space: pre-wrap; }
+.content .content__work { align-self: stretch; display: flex; flex-direction: column; align-items: flex-start; gap: 48px; padding-block: 120px; padding-inline: 56px; }
+.content .content__work-header { align-self: stretch; display: flex; justify-content: space-between; align-items: flex-end; }
+.content .content__frame { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.content .content__text-7 { color: rgb(255, 75, 31); font-family: "Inter"; font-size: 14px; font-weight: 400; letter-spacing: 0.08em; margin-right: -0.08em; text-transform: uppercase; white-space: pre-wrap; }
+.content .content__work-title { color: rgb(17, 17, 17); font-family: Inter; font-size: 80px; font-weight: 700; line-height: 1; letter-spacing: -0.04em; margin-right: 0.04em; white-space: pre-wrap; }
+.content .content__frame-2 { border: 1.5px solid rgb(17, 17, 17); border-radius: 100px; display: flex; align-items: center; gap: 8px; padding-block: 14px; padding-inline: 24px; }
+.content .content__text-8 { color: rgb(17, 17, 17); font-family: "Inter"; font-size: 15px; font-weight: 400; white-space: pre-wrap; }
+.content .content__arrow-up-right { overflow: visible; color: rgb(17, 17, 17); width: 18px; height: 18px; position: relative; }
+.content .content__work-row-1 { align-self: stretch; display: flex; align-items: flex-start; gap: 16px; }
+.content .content__project-1 { width: 820px; display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
+.content .content__project-1-image { height: 540px; position: relative; background-color: rgb(59, 42, 32); border-radius: 20px; overflow: hidden; align-self: stretch; }
+.content .content__ellipse { width: 460px; height: 460px; position: absolute; left: 250px; top: 40px; background-color: rgb(244, 241, 234); border-radius: 50%; }
+.content .content__ellipse-2 { width: 460px; height: 460px; position: absolute; left: 250px; top: 40px; background-color: rgb(255, 75, 31); border-radius: 50%; }
+.content .content__ellipse-3 { width: 180px; height: 180px; position: absolute; left: 390px; top: 180px; background-color: rgb(59, 42, 32); border-radius: 50%; }
+.content .content__rectangle { width: 820px; height: 120px; position: absolute; left: 0px; top: 420px; background-color: rgb(228, 220, 200); opacity: 0.12; }
+.content .content__text-9 { position: absolute; left: 40px; top: 470px; color: rgb(244, 241, 234); font-family: "Inter"; font-size: 14px; font-weight: 400; letter-spacing: 0.08em; margin-right: -0.08em; white-space: pre-wrap; }
+.content .content__frame-3 { align-self: stretch; display: flex; justify-content: space-between; align-items: center; }
+.content .content__frame-4 { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.content .content__text-10 { color: rgb(17, 17, 17); font-family: "Inter"; font-size: 26px; font-weight: 700; letter-spacing: -0.02em; margin-right: 0.02em; white-space: pre-wrap; }
+.content .content__text-11 { color: rgb(107, 103, 94); font-family: "Inter"; font-size: 15px; font-weight: 400; white-space: pre-wrap; }
+.content .content__text-12 { color: rgb(17, 17, 17); font-family: "Inter"; font-size: 15px; font-weight: 500; white-space: pre-wrap; }
+.content .content__project-2 { flex-grow: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
+.content .content__project-2-image { height: 540px; position: relative; background-color: rgb(228, 220, 200); border-radius: 20px; overflow: hidden; align-self: stretch; }
+.content .content__rectangle-2 { width: 160px; height: 380px; position: absolute; left: 70px; top: 80px; background-color: rgb(17, 17, 17); border-top-left-radius: 80px; border-top-right-radius: 80px; }
+.content .content__rectangle-3 { width: 170px; height: 260px; position: absolute; left: 250px; top: 200px; background-color: rgb(255, 75, 31); border-top-left-radius: 85px; border-top-right-radius: 85px; }
+.content .content__rectangle-4 { width: 492px; height: 80px; position: absolute; left: 0px; top: 460px; background-color: rgb(17, 17, 17); }
+.content .content__ellipse-4 { width: 90px; height: 90px; position: absolute; left: 330px; top: 70px; background-color: rgb(255, 75, 31); border-radius: 50%; }
+.content .content__frame-5 { align-self: stretch; display: flex; justify-content: space-between; align-items: center; }
+.content .content__frame-6 { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.content .content__text-13 { color: rgb(17, 17, 17); font-family: "Inter"; font-size: 26px; font-weight: 700; letter-spacing: -0.02em; margin-right: 0.02em; white-space: pre-wrap; }
+.content .content__text-14 { color: rgb(107, 103, 94); font-family: "Inter"; font-size: 15px; font-weight: 400; white-space: pre-wrap; }
+.content .content__text-15 { color: rgb(17, 17, 17); font-family: "Inter"; font-size: 15px; font-weight: 500; white-space: pre-wrap; }
+.content .content__work-row-2 { align-self: stretch; display: flex; align-items: flex-start; gap: 16px; }
+.content .content__project-3 { flex-grow: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
+.content .content__project-3-image { height: 540px; position: relative; background-color: rgb(255, 75, 31); border-radius: 20px; overflow: hidden; align-self: stretch; }
+.content .content__ellipse-5 { width: 300px; height: 300px; position: absolute; left: 96px; top: 90px; background-color: rgb(17, 17, 17); border-radius: 50%; }
+.content .content__ellipse-6 { width: 300px; height: 300px; position: absolute; left: 96px; top: 90px; background-color: rgb(244, 241, 234); border-radius: 50%; }
+.content .content__star { overflow: visible; width: 150px; height: 150px; position: absolute; left: 170px; top: 170px; }
+.content .content__rectangle-5 { width: 412px; height: 14px; position: absolute; left: 40px; top: 440px; background-color: rgb(17, 17, 17); }
+.content .content__rectangle-6 { width: 240px; height: 14px; position: absolute; left: 40px; top: 470px; background-color: rgb(17, 17, 17); }
+.content .content__frame-7 { align-self: stretch; display: flex; justify-content: space-between; align-items: center; }
+.content .content__frame-8 { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.content .content__text-16 { color: rgb(17, 17, 17); font-family: "Inter"; font-size: 26px; font-weight: 700; letter-spacing: -0.02em; margin-right: 0.02em; white-space: pre-wrap; }
+.content .content__text-17 { color: rgb(107, 103, 94); font-family: "Inter"; font-size: 15px; font-weight: 400; white-space: pre-wrap; }
+.content .content__text-18 { color: rgb(17, 17, 17); font-family: "Inter"; font-size: 15px; font-weight: 500; white-space: pre-wrap; }
+.content .content__project-4 { width: 820px; display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
+.content .content__project-4-image { height: 540px; position: relative; background-color: rgb(17, 17, 17); border-radius: 20px; overflow: hidden; align-self: stretch; }
+.content .content__ellipse-7 { width: 100px; height: 100px; position: absolute; left: 60px; top: 60px; background-color: rgb(255, 75, 31); border-radius: 50%; }
+.content .content__ellipse-8 { width: 100px; height: 100px; position: absolute; left: 180px; top: 60px; background-color: rgb(244, 241, 234); border-radius: 50%; }
+.content .content__ellipse-9 { width: 100px; height: 100px; position: absolute; left: 300px; top: 60px; background-color: rgb(255, 75, 31); border-radius: 50%; }
+.content .content__ellipse-10 { width: 100px; height: 100px; position: absolute; left: 420px; top: 60px; background-color: rgb(244, 241, 234); border-radius: 50%; }
+.content .content__ellipse-11 { width: 100px; height: 100px; position: absolute; left: 540px; top: 60px; background-color: rgb(255, 75, 31); border-radius: 50%; }
+.content .content__ellipse-12 { width: 100px; height: 100px; position: absolute; left: 660px; top: 60px; background-color: rgb(244, 241, 234); border-radius: 50%; }
+.content .content__text-19 { position: absolute; left: 50px; top: 200px; color: rgb(244, 241, 234); font-family: "Inter"; font-size: 190px; font-weight: 700; line-height: 0.9; letter-spacing: -0.06em; margin-right: 0.06em; white-space: pre-wrap; }
+.content .content__text-20 { position: absolute; left: 60px; top: 470px; color: rgb(255, 75, 31); font-family: "Inter"; font-size: 16px; font-weight: 400; letter-spacing: 0.08em; margin-right: -0.08em; white-space: pre-wrap; }
+.content .content__frame-9 { align-self: stretch; display: flex; justify-content: space-between; align-items: center; }
+.content .content__frame-10 { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.content .content__text-21 { color: rgb(17, 17, 17); font-family: "Inter"; font-size: 26px; font-weight: 700; letter-spacing: -0.02em; margin-right: 0.02em; white-space: pre-wrap; }
+.content .content__text-22 { color: rgb(107, 103, 94); font-family: "Inter"; font-size: 15px; font-weight: 400; white-space: pre-wrap; }
+.content .content__text-23 { color: rgb(17, 17, 17); font-family: "Inter"; font-size: 15px; font-weight: 500; white-space: pre-wrap; }
+.content .content__services { background-color: rgb(228, 220, 200); align-self: stretch; display: flex; align-items: flex-start; gap: 80px; padding-block: 120px; padding-inline: 56px; }
+.content .content__services-intro { width: 460px; display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
+.content .content__text-24 { color: rgb(255, 75, 31); font-family: "Inter"; font-size: 14px; font-weight: 400; letter-spacing: 0.08em; margin-right: -0.08em; text-transform: uppercase; white-space: pre-wrap; }
+.content .content__text-25 { color: rgb(17, 17, 17); font-family: "Inter"; font-size: 80px; font-weight: 700; line-height: 1; letter-spacing: -0.04em; margin-right: 0.04em; white-space: pre-wrap; }
+.content .content__text-26 { color: rgb(74, 70, 62); font-family: "Inter"; font-size: 18px; font-weight: 400; line-height: 1.5; white-space: pre-wrap; }
+.content .content__service-list { flex-grow: 1; display: flex; flex-direction: column; align-items: flex-start; }
+.content .content__service-01 { border-style: solid; border-color: rgb(17, 17, 17); border-width: 1px 0px 0px; align-self: stretch; display: flex; align-items: center; gap: 32px; padding-block: 32px; }
+.content .content__text-27 { width: 32px; height: 18px; color: rgb(107, 103, 94); font-family: "Inter"; font-size: 15px; font-weight: 500; white-space: pre-wrap; }
+.content .content__frame-11 { flex-grow: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.content .content__text-28 { color: rgb(17, 17, 17); font-family: "Inter"; font-size: 36px; font-weight: 700; letter-spacing: -0.03em; margin-right: 0.03em; white-space: pre-wrap; }
+.content .content__text-29 { color: rgb(74, 70, 62); font-family: "Inter"; font-size: 16px; font-weight: 400; white-space: pre-wrap; }
+.content .content__arrow-up-right-2 { overflow: visible; color: rgb(17, 17, 17); width: 28px; height: 28px; position: relative; }
+.content .content__service-02 { border-style: solid; border-color: rgb(17, 17, 17); border-width: 1px 0px 0px; align-self: stretch; display: flex; align-items: center; gap: 32px; padding-block: 32px; }
+.content .content__text-30 { width: 32px; height: 18px; color: rgb(107, 103, 94); font-family: "Inter"; font-size: 15px; font-weight: 500; white-space: pre-wrap; }
+.content .content__frame-12 { flex-grow: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.content .content__text-31 { color: rgb(17, 17, 17); font-family: "Inter"; font-size: 36px; font-weight: 700; letter-spacing: -0.03em; margin-right: 0.03em; white-space: pre-wrap; }
+.content .content__text-32 { color: rgb(74, 70, 62); font-family: "Inter"; font-size: 16px; font-weight: 400; white-space: pre-wrap; }
+.content .content__arrow-up-right-3 { overflow: visible; color: rgb(17, 17, 17); width: 28px; height: 28px; position: relative; }
+.content .content__service-03 { border-style: solid; border-color: rgb(17, 17, 17); border-width: 1px 0px 0px; align-self: stretch; display: flex; align-items: center; gap: 32px; padding-block: 32px; }
+.content .content__text-33 { width: 32px; height: 18px; color: rgb(107, 103, 94); font-family: "Inter"; font-size: 15px; font-weight: 500; white-space: pre-wrap; }
+.content .content__frame-13 { flex-grow: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.content .content__text-34 { color: rgb(17, 17, 17); font-family: "Inter"; font-size: 36px; font-weight: 700; letter-spacing: -0.03em; margin-right: 0.03em; white-space: pre-wrap; }
+.content .content__text-35 { color: rgb(74, 70, 62); font-family: "Inter"; font-size: 16px; font-weight: 400; white-space: pre-wrap; }
+.content .content__arrow-up-right-4 { overflow: visible; color: rgb(17, 17, 17); width: 28px; height: 28px; position: relative; }
+.content .content__service-04 { border-style: solid; border-color: rgb(17, 17, 17); border-width: 1px 0px 0px; align-self: stretch; display: flex; align-items: center; gap: 32px; padding-block: 32px; }
+.content .content__text-36 { width: 32px; height: 18px; color: rgb(107, 103, 94); font-family: "Inter"; font-size: 15px; font-weight: 500; white-space: pre-wrap; }
+.content .content__frame-14 { flex-grow: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.content .content__text-37 { color: rgb(17, 17, 17); font-family: "Inter"; font-size: 36px; font-weight: 700; letter-spacing: -0.03em; margin-right: 0.03em; white-space: pre-wrap; }
+.content .content__text-38 { color: rgb(74, 70, 62); font-family: "Inter"; font-size: 16px; font-weight: 400; white-space: pre-wrap; }
+.content .content__arrow-up-right-5 { overflow: visible; color: rgb(17, 17, 17); width: 28px; height: 28px; position: relative; }
+.content .content__service-05 { border-style: solid; border-color: rgb(17, 17, 17); border-width: 1px 0px 0px; align-self: stretch; display: flex; align-items: center; gap: 32px; padding-block: 32px; }
+.content .content__text-39 { width: 32px; height: 18px; color: rgb(107, 103, 94); font-family: "Inter"; font-size: 15px; font-weight: 500; white-space: pre-wrap; }
+.content .content__frame-15 { flex-grow: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.content .content__text-40 { color: rgb(17, 17, 17); font-family: "Inter"; font-size: 36px; font-weight: 700; letter-spacing: -0.03em; margin-right: 0.03em; white-space: pre-wrap; }
+.content .content__text-41 { color: rgb(74, 70, 62); font-family: "Inter"; font-size: 16px; font-weight: 400; white-space: pre-wrap; }
+.content .content__arrow-up-right-6 { overflow: visible; color: rgb(17, 17, 17); width: 28px; height: 28px; position: relative; }
+.content .content__studio { align-self: stretch; display: flex; flex-direction: column; align-items: flex-start; gap: 80px; padding-block: 120px; padding-inline: 56px; }
+.content .content__quote-row { align-self: stretch; display: flex; align-items: flex-start; gap: 80px; }
+.content .content__frame-16 { width: 300px; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.content .content__text-42 { color: rgb(255, 75, 31); font-family: "Inter"; font-size: 14px; font-weight: 400; letter-spacing: 0.08em; margin-right: -0.08em; text-transform: uppercase; white-space: pre-wrap; }
+.content .content__frame-17 { flex-grow: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 40px; }
+.content .content__text-43 { color: rgb(17, 17, 17); font-family: "Inter"; font-size: 56px; font-weight: 700; line-height: 1.1; letter-spacing: -0.03em; margin-right: 0.03em; white-space: pre-wrap; }
+.content .content__frame-18 { display: flex; align-items: center; gap: 16px; }
+.content .content__ellipse-13 { width: 48px; height: 48px; background-color: rgb(255, 75, 31); border-radius: 50%; }
+.content .content__frame-19 { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.content .content__text-44 { color: rgb(17, 17, 17); font-family: "Inter"; font-size: 16px; font-weight: 400; white-space: pre-wrap; }
+.content .content__text-45 { color: rgb(107, 103, 94); font-family: "Inter"; font-size: 14px; font-weight: 400; white-space: pre-wrap; }
+.content .content__stats { align-self: stretch; display: flex; align-items: flex-start; gap: 16px; }
+.content .content__stat-years-in-practice { border-style: solid; border-color: rgb(17, 17, 17); border-width: 1px 0px 0px; flex-grow: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding-top: 24px; }
+.content .content__text-46 { color: rgb(17, 17, 17); font-family: "Inter"; font-size: 96px; font-weight: 700; line-height: 1; letter-spacing: -0.05em; margin-right: 0.05em; white-space: pre-wrap; }
+.content .content__text-47 { color: rgb(74, 70, 62); font-family: "Inter"; font-size: 16px; font-weight: 400; white-space: pre-wrap; }
+.content .content__stat-brands-launched { border-style: solid; border-color: rgb(17, 17, 17); border-width: 1px 0px 0px; flex-grow: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding-top: 24px; }
+.content .content__text-48 { color: rgb(17, 17, 17); font-family: "Inter"; font-size: 96px; font-weight: 700; line-height: 1; letter-spacing: -0.05em; margin-right: 0.05em; white-space: pre-wrap; }
+.content .content__text-49 { color: rgb(74, 70, 62); font-family: "Inter"; font-size: 16px; font-weight: 400; white-space: pre-wrap; }
+.content .content__stat-design-awards { border-style: solid; border-color: rgb(17, 17, 17); border-width: 1px 0px 0px; flex-grow: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding-top: 24px; }
+.content .content__text-50 { color: rgb(17, 17, 17); font-family: "Inter"; font-size: 96px; font-weight: 700; line-height: 1; letter-spacing: -0.05em; margin-right: 0.05em; white-space: pre-wrap; }
+.content .content__text-51 { color: rgb(74, 70, 62); font-family: "Inter"; font-size: 16px; font-weight: 400; white-space: pre-wrap; }
+.content .content__stat-people-in-the-studio { border-style: solid; border-color: rgb(17, 17, 17); border-width: 1px 0px 0px; flex-grow: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding-top: 24px; }
+.content .content__text-52 { color: rgb(17, 17, 17); font-family: "Inter"; font-size: 96px; font-weight: 700; line-height: 1; letter-spacing: -0.05em; margin-right: 0.05em; white-space: pre-wrap; }
+.content .content__text-53 { color: rgb(74, 70, 62); font-family: "Inter"; font-size: 16px; font-weight: 400; white-space: pre-wrap; }
+.content .content__cta { background-color: rgb(255, 75, 31); overflow: hidden; align-self: stretch; display: flex; flex-direction: column; align-items: flex-start; gap: 48px; padding-block: 120px; padding-inline: 56px; }
+.content .content__text-54 { color: rgb(17, 17, 17); font-family: "Inter"; font-size: 164px; font-weight: 700; line-height: 0.88; letter-spacing: -0.06em; margin-right: 0.06em; white-space: pre-wrap; }
+.content .content__frame-20 { align-self: stretch; display: flex; justify-content: space-between; align-items: center; }
+.content .content__text-55 { width: 520px; color: rgb(17, 17, 17); font-family: "Inter"; font-size: 20px; font-weight: 400; line-height: 1.5; white-space: pre-wrap; }
+.content .content__frame-21 { background-color: rgb(17, 17, 17); border-radius: 100px; display: flex; align-items: center; gap: 12px; padding-block: 22px; padding-inline: 36px; po"Inter"-events: auto; }
+.content .content__text-56 { color: rgb(244, 241, 234); font-family: "Inter"; font-size: 18px; font-weight: 400; white-space: pre-wrap; }
+.content .content__arrow-up-right-7 { overflow: visible; color: rgb(244, 241, 234); width: 22px; height: 22px; position: relative; }
+.content .content__footer { background-color: rgb(17, 17, 17); align-self: stretch; display: flex; flex-direction: column; align-items: flex-start; gap: 64px; padding: 72px 56px 40px; }
+.content .content__frame-22 { align-self: stretch; display: flex; justify-content: space-between; align-items: flex-start; }
+.content .content__frame-23 { width: 360px; display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
+.content .content__frame-24 { display: flex; align-items: center; gap: 10px; }
+.content .content__ellipse-14 { width: 28px; height: 28px; background-color: rgb(255, 75, 31); border-radius: 50%; }
+.content .content__text-57 { color: rgb(244, 241, 234); font-family: "Inter"; font-size: 22px; font-weight: 700; letter-spacing: -0.03em; margin-right: 0.03em; white-space: pre-wrap; }
+.content .content__text-58 { color: rgb(142, 138, 128); font-family: "Inter"; font-size: 15px; font-weight: 400; line-height: 1.5; white-space: pre-wrap; }
+.content .content__frame-25 { display: flex; align-items: flex-start; gap: 96px; }
+.content .content__frame-26 { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.content .content__text-59 { color: rgb(142, 138, 128); font-family: "Inter"; font-size: 13px; font-weight: 500; letter-spacing: 0.08em; margin-right: -0.08em; text-transform: uppercase; white-space: pre-wrap; }
+.content .content__text-60 { color: rgb(244, 241, 234); font-family: "Inter"; font-size: 16px; font-weight: 400; white-space: pre-wrap; }
+.content .content__text-61 { color: rgb(244, 241, 234); font-family: "Inter"; font-size: 16px; font-weight: 400; white-space: pre-wrap; }
+.content .content__text-62 { color: rgb(244, 241, 234); font-family: "Inter"; font-size: 16px; font-weight: 400; white-space: pre-wrap; }
+.content .content__frame-27 { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.content .content__text-63 { color: rgb(142, 138, 128); font-family: "Inter"; font-size: 13px; font-weight: 500; letter-spacing: 0.08em; margin-right: -0.08em; text-transform: uppercase; white-space: pre-wrap; }
+.content .content__text-64 { color: rgb(244, 241, 234); font-family: "Inter"; font-size: 16px; font-weight: 400; white-space: pre-wrap; }
+.content .content__text-65 { color: rgb(244, 241, 234); font-family: "Inter"; font-size: 16px; font-weight: 400; white-space: pre-wrap; }
+.content .content__text-66 { color: rgb(244, 241, 234); font-family: "Inter"; font-size: 16px; font-weight: 400; white-space: pre-wrap; }
+.content .content__frame-28 { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.content .content__text-67 { color: rgb(142, 138, 128); font-family: "Inter"; font-size: 13px; font-weight: 500; letter-spacing: 0.08em; margin-right: -0.08em; text-transform: uppercase; white-space: pre-wrap; }
+.content .content__text-68 { color: rgb(244, 241, 234); font-family: "Inter"; font-size: 16px; font-weight: 400; white-space: pre-wrap; }
+.content .content__text-69 { color: rgb(244, 241, 234); font-family: "Inter"; font-size: 16px; font-weight: 400; white-space: pre-wrap; }
+.content .content__frame-29 { border-style: solid; border-color: rgb(58, 56, 50); border-width: 1px 0px 0px; align-self: stretch; display: flex; justify-content: space-between; align-items: flex-start; padding-top: 24px; }
+.content .content__text-70 { color: rgb(142, 138, 128); font-family: "Inter"; font-size: 13px; font-weight: 400; white-space: pre-wrap; }
+.content .content__text-71 { color: rgb(142, 138, 128); font-family: "Inter"; font-size: 13px; font-weight: 400; white-space: pre-wrap; }
+</style>
+<style>
+  html { scroll-behavior: smooth; }
+  :is(.nav, .hero, .content) a { color: inherit; text-decoration: none; cursor: pointer; }
+  :is(.nav, .hero, .content) a:focus-visible { outline: 2px solid rgb(255, 75, 31); outline-offset: 4px; }
+
+  /* ---------- hover states ---------- */
+  :is(.nav, .hero, .content) .pill { transition: background-color .25s ease, border-color .25s ease; }
+  :is(.nav, .hero, .content) .pill span,
+  :is(.nav, .hero, .content) .pill svg { transition: color .25s ease, transform .25s ease; }
+  :is(.nav, .hero, .content) .pill:hover svg,
+  :is(.nav, .hero, .content) .pill:focus-visible svg { transform: translate(3px, -3px); }
+
+  .content .content__frame-2:hover,
+  .content .content__frame-2:focus-visible { background-color: rgb(17, 17, 17); }
+  .content .content__frame-2:hover span,
+  .content .content__frame-2:hover svg,
+  .content .content__frame-2:focus-visible span,
+  .content .content__frame-2:focus-visible svg { color: rgb(244, 241, 234); }
+
+  .content .content__frame-21:hover,
+  .content .content__frame-21:focus-visible { background-color: rgb(244, 241, 234); }
+  .content .content__frame-21:hover span,
+  .content .content__frame-21:hover svg,
+  .content .content__frame-21:focus-visible span,
+  .content .content__frame-21:focus-visible svg { color: rgb(17, 17, 17); }
+
+  .content .service-row > div { transition: transform .3s ease; }
+  .content .service-row > div > span:first-child { transition: color .3s ease; }
+  .content .service-row > svg { transition: transform .3s ease, color .3s ease; }
+  .content .service-row:hover > div,
+  .content .service-row:focus-visible > div { transform: translateX(14px); }
+  .content .service-row:hover > div > span:first-child,
+  .content .service-row:focus-visible > div > span:first-child,
+  .content .service-row:hover > svg,
+  .content .service-row:focus-visible > svg { color: rgb(255, 75, 31); }
+  .content .service-row:hover > svg,
+  .content .service-row:focus-visible > svg { transform: translate(4px, -4px); }
+
+  .content .content__footer a { transition: color .2s ease; }
+  .content .content__footer a:hover,
+  .content .content__footer a:focus-visible { color: rgb(255, 75, 31); }
+
+  .content :is(.content__project-1, .content__project-2, .content__project-3, .content__project-4) > :first-child {
+    transition: transform .6s cubic-bezier(.2, .7, .2, 1);
+  }
+  .content :is(.content__project-1, .content__project-2, .content__project-3, .content__project-4):hover > :first-child {
+    transform: scale(1.03);
+  }
+
+  /* nav */
+  :is(.nav, .hero, .content) .nav__nav-links a { transition: color .2s ease; }
+  :is(.nav, .hero, .content) .nav__nav-links a:hover,
+  :is(.nav, .hero, .content) .nav__nav-links a:focus-visible { color: rgb(255, 75, 31); }
+  :is(.nav, .hero, .content) .nav__nav-cta:hover,
+  :is(.nav, .hero, .content) .nav__nav-cta:focus-visible { background-color: rgb(255, 75, 31); }
+  :is(.nav, .hero, .content) .nav__nav-cta:hover span,
+  :is(.nav, .hero, .content) .nav__nav-cta:focus-visible span { color: rgb(17, 17, 17); }
+
+  /* hero */
+  :is(.nav, .hero, .content) .hero__primary-cta:hover,
+  :is(.nav, .hero, .content) .hero__primary-cta:focus-visible,
+  :is(.nav, .hero, .content) .hero__secondary-cta:hover,
+  :is(.nav, .hero, .content) .hero__secondary-cta:focus-visible { background-color: rgb(17, 17, 17); }
+  :is(.nav, .hero, .content) .hero__primary-cta:hover span,
+  :is(.nav, .hero, .content) .hero__primary-cta:hover svg,
+  :is(.nav, .hero, .content) .hero__primary-cta:focus-visible span,
+  :is(.nav, .hero, .content) .hero__primary-cta:focus-visible svg,
+  :is(.nav, .hero, .content) .hero__secondary-cta:hover span,
+  :is(.nav, .hero, .content) .hero__secondary-cta:focus-visible span { color: rgb(244, 241, 234); }
+  :is(.nav, .hero, .content) .hero__primary-cta:hover svg,
+  :is(.nav, .hero, .content) .hero__primary-cta:focus-visible svg { transform: translate(3px, 3px); }
+
+  /* ---------- scroll reveal (only when JS is running) ---------- */
+  html.js .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity .8s cubic-bezier(.2, .7, .2, 1), transform .8s cubic-bezier(.2, .7, .2, 1);
+  }
+  html.js .reveal.is-visible { opacity: 1; transform: none; }
+
+  /* gentle stagger for siblings that enter together */
+  :is(.hero, .content__service-list, .content__stats, .hero__hero-art, .content__work-row-1, .content__work-row-2) > .reveal:nth-child(2) { transition-delay: .08s; }
+  :is(.hero, .content__service-list, .content__stats, .hero__hero-art, .content__work-row-1, .content__work-row-2) > .reveal:nth-child(3) { transition-delay: .16s; }
+  :is(.hero, .content__service-list, .content__stats, .hero__hero-art, .content__work-row-1, .content__work-row-2) > .reveal:nth-child(4) { transition-delay: .24s; }
+  :is(.hero, .content__service-list, .content__stats, .hero__hero-art, .content__work-row-1, .content__work-row-2) > .reveal:nth-child(5) { transition-delay: .32s; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    html.js .reveal { opacity: 1; transform: none; transition: none; }
+    :is(.nav, .hero, .content) * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="nav">
+  <div class="nav__logo">
+    <div class="nav__logo-mark"></div>
+    <span class="nav__logo-text">Halftone</span>
+  </div>
+  <div class="nav__nav-links">
+    <a class="nav__text" href="#work">Work</a>
+    <a class="nav__text-2" href="#services">Services</a>
+    <a class="nav__text-3" href="#studio">Studio</a>
+    <a class="nav__text-4" href="#">Journal</a>
+  </div>
+  <a class="nav__nav-cta pill" href="#contact">
+    <span class="nav__text-5">Start a project</span>
+  </a>
+</div>
+
+  <div class="hero">
+  <div class="hero__hero-top reveal">
+    <span class="hero__eyebrow">Independent graphic design agency — Est. 2012</span>
+    <span class="hero__headline">We design brands people can't ignore.</span>
+  </div>
+  <div class="hero__hero-bottom reveal">
+    <span class="hero__intro">Halftone is a team of 24 designers, art directors and strategists building identities, campaigns and digital experiences for ambitious companies.</span>
+    <div class="hero__hero-actions">
+      <a class="hero__primary-cta pill" href="#work">
+        <span class="hero__text">See our work</span>
+        <svg width="20" height="20" viewBox="0 0 20 20" data-icon="lucide:arrow-down-right" class="hero__arrow-down-right">
+          <g transform="translate(5.83, 5.83)" class="hero__g">
+            <path d="M0 0L8.34 8.34L8.34 0M8.34 8.34L0 8.34" fill="none" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round" class="hero__path"></path>
+          </g>
+        </svg>
+      </a>
+      <a class="hero__secondary-cta pill" href="#services">
+        <span class="hero__text-2">Our services</span>
+      </a>
+    </div>
+  </div>
+  <div class="hero__hero-art">
+    <div class="hero__tile-ink reveal">
+      <div class="hero__ellipse"></div>
+      <div class="hero__ellipse-2"></div>
+      <div class="hero__rectangle"></div>
+    </div>
+    <div class="hero__tile-orange reveal">
+      <div class="hero__ellipse-3"></div>
+      <div class="hero__ellipse-4"></div>
+      <svg width="120" height="120" viewBox="0 0 120 120" class="hero__star">
+        <polygon points="60,0 72.63,29.51 102.43,17.57 90.49,47.37 120,60 90.49,72.63 102.43,102.43 72.63,90.49 60,120 47.37,90.49 17.57,102.43 29.51,72.63 0,60 29.51,47.37 17.57,17.57 47.37,29.51" fill="#F4F1EA" class="hero__polygon"></polygon>
+      </svg>
+    </div>
+    <div class="hero__tile-sand reveal">
+      <svg width="200" height="200" viewBox="0 0 200 200" class="hero__polygon-2">
+        <polygon points="100,0 186.6,150 13.4,150" fill="#111111" class="hero__polygon-3"></polygon>
+      </svg>
+      <div class="hero__rectangle-2"></div>
+      <div class="hero__ellipse-5"></div>
+      <div class="hero__rectangle-3"></div>
+      <div class="hero__rectangle-4"></div>
+    </div>
+  </div>
+</div>
+
+<div class="content">
+  <div class="content__clients-strip reveal">
+    <span class="content__text">Trusted by</span>
+    <span class="content__text-2">Northwind</span>
+    <span class="content__text-3">Atlas&amp;Co</span>
+    <span class="content__text-4">Fernhill</span>
+    <span class="content__text-5">Orbit Labs</span>
+    <span class="content__text-6">Mosaic</span>
+  </div>
+  <div class="content__work" id="work">
+    <div class="content__work-header reveal">
+      <div class="content__frame">
+        <span class="content__text-7">Selected work</span>
+        <span class="content__work-title">Recent projects</span>
+      </div>
+      <a class="content__frame-2 pill" href="#work">
+        <span class="content__text-8">All projects</span>
+        <svg width="18" height="18" viewBox="0 0 18 18" data-icon="lucide:arrow-up-right" class="content__arrow-up-right">
+          <g transform="translate(5.25, 5.25)" class="content__g">
+            <path d="M0 0L7.5 0L7.5 7.5M0 7.5L7.5 0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="content__path"></path>
+          </g>
+        </svg>
+      </a>
+    </div>
+    <div class="content__work-row-1">
+      <div class="content__project-1 reveal">
+        <div class="content__project-1-image">
+          <div class="content__ellipse"></div>
+          <div class="content__ellipse-2"></div>
+          <div class="content__ellipse-3"></div>
+          <div class="content__rectangle"></div>
+          <span class="content__text-9">NORTHWIND — COFFEE ROASTERS</span>
+        </div>
+        <div class="content__frame-3">
+          <div class="content__frame-4">
+            <span class="content__text-10">Northwind Coffee</span>
+            <span class="content__text-11">Brand identity · Packaging</span>
+          </div>
+          <span class="content__text-12">2024</span>
+        </div>
+      </div>
+      <div class="content__project-2 reveal">
+        <div class="content__project-2-image">
+          <div class="content__rectangle-2"></div>
+          <div class="content__rectangle-3"></div>
+          <div class="content__rectangle-4"></div>
+          <div class="content__ellipse-4"></div>
+        </div>
+        <div class="content__frame-5">
+          <div class="content__frame-6">
+            <span class="content__text-13">Fernhill Hotels</span>
+            <span class="content__text-14">Art direction · Web</span>
+          </div>
+          <span class="content__text-15">2024</span>
+        </div>
+      </div>
+    </div>
+    <div class="content__work-row-2">
+      <div class="content__project-3 reveal">
+        <div class="content__project-3-image">
+          <div class="content__ellipse-5"></div>
+          <div class="content__ellipse-6"></div>
+          <svg width="150" height="150" viewBox="0 0 150 150" class="content__star">
+            <polygon points="75,0 93.75,42.52 139.95,37.5 112.5,75 139.95,112.5 93.75,107.48 75,150 56.25,107.48 10.05,112.5 37.5,75 10.05,37.5 56.25,42.52" fill="#FF4B1F" class="content__polygon"></polygon>
+          </svg>
+          <div class="content__rectangle-5"></div>
+          <div class="content__rectangle-6"></div>
+        </div>
+        <div class="content__frame-7">
+          <div class="content__frame-8">
+            <span class="content__text-16">Orbit Labs</span>
+            <span class="content__text-17">Visual identity · Motion</span>
+          </div>
+          <span class="content__text-18">2023</span>
+        </div>
+      </div>
+      <div class="content__project-4 reveal">
+        <div class="content__project-4-image">
+          <div class="content__ellipse-7"></div>
+          <div class="content__ellipse-8"></div>
+          <div class="content__ellipse-9"></div>
+          <div class="content__ellipse-10"></div>
+          <div class="content__ellipse-11"></div>
+          <div class="content__ellipse-12"></div>
+          <span class="content__text-19">MOSAIC</span>
+          <span class="content__text-20">SUMMER FESTIVAL 2023 — 12–14 JUL</span>
+        </div>
+        <div class="content__frame-9">
+          <div class="content__frame-10">
+            <span class="content__text-21">Mosaic Festival</span>
+            <span class="content__text-22">Campaign · Poster series</span>
+          </div>
+          <span class="content__text-23">2023</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="content__services" id="services">
+    <div class="content__services-intro reveal">
+      <span class="content__text-24">What we do</span>
+      <span class="content__text-25">Craft across every touchpoint.</span>
+      <span class="content__text-26">One senior team from first sketch to final rollout — strategy, design and production under one roof.</span>
+    </div>
+    <div class="content__service-list">
+      <a class="content__service-01 service-row reveal" href="#contact">
+        <span class="content__text-27">01</span>
+        <div class="content__frame-11">
+          <span class="content__text-28">Brand identity</span>
+          <span class="content__text-29">Logos, systems and guidelines that scale.</span>
+        </div>
+        <svg width="28" height="28" viewBox="0 0 28 28" data-icon="lucide:arrow-up-right" class="content__arrow-up-right-2">
+          <g transform="translate(8.17, 8.17)" class="content__g-2">
+            <path d="M0 0L11.66 0L11.66 11.66M0 11.66L11.66 0" fill="none" stroke="currentColor" stroke-width="2.33" stroke-linecap="round" stroke-linejoin="round" class="content__path-2"></path>
+          </g>
+        </svg>
+      </a>
+      <a class="content__service-02 service-row reveal" href="#contact">
+        <span class="content__text-30">02</span>
+        <div class="content__frame-12">
+          <span class="content__text-31">Art direction</span>
+          <span class="content__text-32">Campaign concepts with a clear point of view.</span>
+        </div>
+        <svg width="28" height="28" viewBox="0 0 28 28" data-icon="lucide:arrow-up-right" class="content__arrow-up-right-3">
+          <g transform="translate(8.17, 8.17)" class="content__g-3">
+            <path d="M0 0L11.66 0L11.66 11.66M0 11.66L11.66 0" fill="none" stroke="currentColor" stroke-width="2.33" stroke-linecap="round" stroke-linejoin="round" class="content__path-3"></path>
+          </g>
+        </svg>
+      </a>
+      <a class="content__service-03 service-row reveal" href="#contact">
+        <span class="content__text-33">03</span>
+        <div class="content__frame-13">
+          <span class="content__text-34">Digital &amp; web design</span>
+          <span class="content__text-35">Websites and products people enjoy using.</span>
+        </div>
+        <svg width="28" height="28" viewBox="0 0 28 28" data-icon="lucide:arrow-up-right" class="content__arrow-up-right-4">
+          <g transform="translate(8.17, 8.17)" class="content__g-4">
+            <path d="M0 0L11.66 0L11.66 11.66M0 11.66L11.66 0" fill="none" stroke="currentColor" stroke-width="2.33" stroke-linecap="round" stroke-linejoin="round" class="content__path-4"></path>
+          </g>
+        </svg>
+      </a>
+      <a class="content__service-04 service-row reveal" href="#contact">
+        <span class="content__text-36">04</span>
+        <div class="content__frame-14">
+          <span class="content__text-37">Packaging &amp; print</span>
+          <span class="content__text-38">Tactile work that wins the shelf.</span>
+        </div>
+        <svg width="28" height="28" viewBox="0 0 28 28" data-icon="lucide:arrow-up-right" class="content__arrow-up-right-5">
+          <g transform="translate(8.17, 8.17)" class="content__g-5">
+            <path d="M0 0L11.66 0L11.66 11.66M0 11.66L11.66 0" fill="none" stroke="currentColor" stroke-width="2.33" stroke-linecap="round" stroke-linejoin="round" class="content__path-5"></path>
+          </g>
+        </svg>
+      </a>
+      <a class="content__service-05 service-row reveal" href="#contact">
+        <span class="content__text-39">05</span>
+        <div class="content__frame-15">
+          <span class="content__text-40">Motion &amp; content</span>
+          <span class="content__text-41">Stories in movement for every channel.</span>
+        </div>
+        <svg width="28" height="28" viewBox="0 0 28 28" data-icon="lucide:arrow-up-right" class="content__arrow-up-right-6">
+          <g transform="translate(8.17, 8.17)" class="content__g-6">
+            <path d="M0 0L11.66 0L11.66 11.66M0 11.66L11.66 0" fill="none" stroke="currentColor" stroke-width="2.33" stroke-linecap="round" stroke-linejoin="round" class="content__path-6"></path>
+          </g>
+        </svg>
+      </a>
+    </div>
+  </div>
+  <div class="content__studio" id="studio">
+    <div class="content__quote-row reveal">
+      <div class="content__frame-16">
+        <span class="content__text-42">Kind words</span>
+      </div>
+      <div class="content__frame-17">
+        <span class="content__text-43">“Halftone rebuilt our brand in twelve weeks, and sales followed within a quarter. They think like founders and design like perfectionists.”</span>
+        <div class="content__frame-18">
+          <div class="content__ellipse-13"></div>
+          <div class="content__frame-19">
+            <span class="content__text-44">Maya Okafor</span>
+            <span class="content__text-45">Founder, Northwind Coffee</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="content__stats">
+      <div class="content__stat-years-in-practice reveal">
+        <span class="content__text-46">12</span>
+        <span class="content__text-47">Years in practice</span>
+      </div>
+      <div class="content__stat-brands-launched reveal">
+        <span class="content__text-48">240+</span>
+        <span class="content__text-49">Brands launched</span>
+      </div>
+      <div class="content__stat-design-awards reveal">
+        <span class="content__text-50">38</span>
+        <span class="content__text-51">Design awards</span>
+      </div>
+      <div class="content__stat-people-in-the-studio reveal">
+        <span class="content__text-52">24</span>
+        <span class="content__text-53">People in the studio</span>
+      </div>
+    </div>
+  </div>
+  <div class="content__cta reveal" id="contact">
+    <span class="content__text-54">Let's make something great.</span>
+    <div class="content__frame-20">
+      <span class="content__text-55">Tell us about your project. We reply to every enquiry within two working days.</span>
+      <a class="content__frame-21 pill" href="mailto:hello@halftone.studio">
+        <span class="content__text-56">hello@halftone.studio</span>
+        <svg width="22" height="22" viewBox="0 0 22 22" data-icon="lucide:arrow-up-right" class="content__arrow-up-right-7">
+          <g transform="translate(6.42, 6.42)" class="content__g-7">
+            <path d="M0 0L9.16 0L9.16 9.16M0 9.16L9.16 0" fill="none" stroke="currentColor" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round" class="content__path-7"></path>
+          </g>
+        </svg>
+      </a>
+    </div>
+  </div>
+  <div class="content__footer reveal">
+    <div class="content__frame-22">
+      <div class="content__frame-23">
+        <div class="content__frame-24">
+          <div class="content__ellipse-14"></div>
+          <span class="content__text-57">Halftone</span>
+        </div>
+        <span class="content__text-58">A graphic design agency for brands with something to say.</span>
+      </div>
+      <div class="content__frame-25">
+        <div class="content__frame-26">
+          <span class="content__text-59">Studio</span>
+          <a class="content__text-60" href="#work">Work</a>
+          <a class="content__text-61" href="#services">Services</a>
+          <a class="content__text-62" href="#">Careers</a>
+        </div>
+        <div class="content__frame-27">
+          <span class="content__text-63">Follow</span>
+          <a class="content__text-64" href="#">Instagram</a>
+          <a class="content__text-65" href="#">Behance</a>
+          <a class="content__text-66" href="#">LinkedIn</a>
+        </div>
+        <div class="content__frame-28">
+          <span class="content__text-67">Visit</span>
+          <span class="content__text-68">14 Foundry Lane</span>
+          <span class="content__text-69">London E2 8AB</span>
+        </div>
+      </div>
+    </div>
+    <div class="content__frame-29">
+      <span class="content__text-70">© 2025 Halftone Studio Ltd.</span>
+      <span class="content__text-71">Privacy · Terms</span>
+    </div>
+  </div>
+</div>
+<script>
+  const items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) {
+          e.target.classList.add('is-visible');
+          io.unobserve(e.target);
+        }
+      }
+    }, { threshold: 0.15, rootMargin: '0px 0px -5% 0px' });
+    items.forEach((el) => io.observe(el));
+  } else {
+    items.forEach((el) => el.classList.add('is-visible'));
+  }
+</script>
+</body>
 </html>
